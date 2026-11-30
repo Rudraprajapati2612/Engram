@@ -51,7 +51,7 @@ export async function extractFacts(
   const rawJson = response.text;
   if (!rawJson) return [];
 
-  // Parse errors mean the LLM returned garbage — retrying won't help, return []
+  // Parse errors means the LLM returned garbage — retrying won't help, return []
   try {
     const parsed = JSON.parse(rawJson);
     if (!Array.isArray(parsed)) return [];

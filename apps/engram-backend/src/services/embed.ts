@@ -1,8 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 const geminiApi = Bun.env.GEMENI_API;
-if (!geminiApi){
-    throw new Error("Gemini API Key is missing");
-}
+
+    if(!geminiApi){
+        throw new Error("Gemini API is missing")
+    }
 
 const ai = new GoogleGenAI({apiKey : geminiApi});
 export async function embed(content:string,taskType: 'RETRIEVAL_QUERY' | 'RETRIEVAL_DOCUMENT' = 'RETRIEVAL_DOCUMENT'){
